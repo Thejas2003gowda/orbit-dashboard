@@ -1,5 +1,7 @@
 # 🛰 Orbit Determination — AI Agent Dashboard
 
+Team project for the RIT Graduate Showcase 2026, which our team won. I co-developed the orbit determination pipeline and built the Claude agent and this Streamlit app.
+
 Claude acts as a ReAct agent, autonomously orchestrating the full orbit determination pipeline via tool calls. Every step is reasoned through by the LLM — it decides what to call, reads the results, interprets the physics, and drives the pipeline to completion.
 
 ## Architecture
@@ -22,35 +24,6 @@ requirements.txt
 - Tool results shown in purple
 - 5 result tabs: Animation · Elements · Residuals · Sweep · Log
 
-## Deploy to Streamlit Cloud
-
-### 1. Push to GitHub
-```bash
-git init
-git add .
-git commit -m "orbit agent dashboard"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/orbit-dashboard.git
-git push -u origin main
-```
-
-### 2. Deploy
-1. Go to [share.streamlit.io](https://share.streamlit.io)
-2. Sign in with GitHub
-3. Click **New app** → select repo → main file: `app.py`
-4. Click **Advanced settings** → **Secrets**
-5. Add your API key:
-```toml
-ANTHROPIC_API_KEY = "sk-ant-..."
-```
-6. Click **Deploy**
-
-### 3. Use
-- Open the URL
-- Upload your `.ini` observation file
-- Click **⬡ Determine Orbit**
-- Watch Claude reason through the pipeline live
-
 ## Run Locally
 ```bash
 pip install streamlit numpy matplotlib plotly anthropic
@@ -58,3 +31,5 @@ pip install streamlit numpy matplotlib plotly anthropic
 # ANTHROPIC_API_KEY = "sk-ant-..."
 streamlit run app.py
 ```
+
+Then upload an `.ini` observation file and click **Determine Orbit**.
